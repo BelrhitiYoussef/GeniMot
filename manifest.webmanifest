@@ -1,0 +1,16 @@
+{
+  "name": "GéniMot : génie civil",
+  "short_name": "GéniMot",
+  "description": "Chaque jour un terme de génie civil, sa définition et son schéma.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1F2933",
+  "theme_color": "#15457A",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

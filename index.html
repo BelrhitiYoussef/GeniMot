@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GéniMot</title>
+<meta name="theme-color" content="#15457A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--corps-->
+<header class="barre">
+  <div class="inner">
+    <p class="marque">GéniMot <span>génie civil</span></p>
+    <button id="notif" type="button" hidden>Activer les notifications</button>
+  </div>
+</header>
+<main class="inner">
+  <p id="notif-info" class="info" hidden></p>
+  <nav class="onglets">
+    <button type="button" id="tab-jour" aria-pressed="true">Aujourd'hui</button>
+    <button type="button" id="tab-dico" aria-pressed="false">Dictionnaire</button>
+    <label class="langue"><input type="checkbox" id="anglais"> Afficher en anglais</label>
+  </nav>
+  <section id="vue-terme">
+    <div class="jours">
+      <button type="button" id="prec" aria-label="Précédent">‹</button>
+      <p id="date">Chargement…</p>
+      <button type="button" id="suiv" aria-label="Suivant">›</button>
+    </div>
+    <p class="cat" id="cat"></p>
+    <h1 id="titre"></h1>
+    <figure class="planche" id="planche">
+      <button type="button" id="zoom" aria-label="Agrandir le schéma"><img id="img" alt="" width="1440" height="720"></button>
+      <figcaption><span id="num"></span><span>Entouré d'orange : le terme. Touche pour agrandir.</span></figcaption>
+    </figure>
+    <div class="defs">
+      <div><h2>Définition</h2><p id="def"></p></div>
+    </div>
+    <button type="button" id="quiz-btn" class="action">Faire le quiz</button>
+    <section id="quiz" hidden>
+      <h2>Quiz</h2>
+      <p class="info">Retrouve le terme qui correspond à chaque numéro du schéma.</p>
+      <figure class="planche">
+        <button type="button" id="quiz-zoom" aria-label="Agrandir le schéma du quiz"><img id="quiz-img" alt="Schéma avec des numéros à la place des termes" width="1440" height="720"></button>
+      </figure>
+      <ol id="quiz-liste"></ol>
+      <div class="actions">
+        <button type="button" id="quiz-verifier" class="action">Vérifier</button>
+        <button type="button" id="quiz-encore" class="lien">Recommencer</button>
+        <button type="button" id="quiz-fermer" class="lien">Revoir le schéma</button>
+      </div>
+      <p id="score" role="status"></p>
+    </section>
+  </section>
+  <section id="vue-dico" hidden>
+    <label for="q">Chercher un terme en français ou en anglais</label>
+    <input id="q" type="search" placeholder="linteau, affaissement, radier…" autocomplete="off">
+    <div id="cats" class="puces"></div>
+    <p id="compte" class="info"></p>
+    <ul id="liste"></ul>
+  </section>
+</main>
+<dialog id="grand">
+  <form method="dialog"><button>Fermer</button></form>
+  <div class="defile"><img id="img-grand" alt=""></div>
+</dialog>
+<!--/corps-->
+<script src="app.js"></script>
+</body>
+</html>
