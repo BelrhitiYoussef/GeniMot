@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GéniMot 3D</title>
+<style>
+:root{--f:#dedcd6;--t:#202833;--c:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--f:#171c24;--t:#eee;--c:#262e3a}}
+body{margin:0;background:var(--f);color:var(--t);font:16px system-ui,sans-serif}
+header{background:#234478;color:#fff;padding:14px;border-bottom:8px solid #edb63e}
+header a{color:#fff}
+#vue{height:55vh;touch-action:none}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+button{border:0;border-radius:8px;padding:10px 12px;background:var(--c);color:var(--t);font:inherit}
+button[aria-pressed=true]{background:#d9782f;color:#202833}
+p{margin:0;padding:0 14px 24px;min-height:4em}
+</style></head><body>
+<header><b>GéniMot 3D</b> &nbsp; <a href="./">Retour</a></header>
+<div id="vue"></div>
+<p id="def">Glisse le doigt pour tourner. Touche un terme pour le voir.</p>
+<nav id="nav"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+
+const boite=document.getElementById('vue'),scene=new THREE.Scene(),
+cam=new THREE.PerspectiveCamera(40,1,.1,100),rendu=new THREE.WebGLRenderer({antialias:true,alpha:true});
+rendu.setPixelRatio(Math.min(devicePixelRatio,2));boite.appendChild(rendu.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x665544,.9));
+const soleil=new THREE.DirectionalLight(0xffffff,.5);soleil.position.set(4,8,6);scene.add(soleil);
+const objets=[];
+function poser(ids,geo,couleur,x,y,z,opacite=1){
+  const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:couleur,transparent:opacite<1,opacity:opacite}));
+  m.position.set(x,y,z);m.userData={ids:ids.split(' '),couleur,opacite};scene.add(m);objets.push(m);return m;
+}
+const B=(l,h,p)=>new THREE.BoxGeometry(l,h,p),C=(a,h,b=a,n=16)=>new THREE.CylinderGeometry(a,b,h,n),
+S=r=>new THREE.SphereGeometry(r,12,8);
+function barre(ids,a,b,r,couleur){
+  const A=new THREE.Vector3(...a),d=new THREE.Vector3(...b).sub(A);
+  const m=poser(ids,C(r,d.length()),couleur,0,0,0);
+  m.position.copy(A).addScaledVector(d,.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+}
+const SCENES={
+'fondations-fouille':[-2,14,()=>{
+// terrain (coupé vers l'avant)
+poser('sol',B(3,3,3),0xac906a,-3.7,-1.5,0,.55);
+poser('sol',B(3,3,3),0xac906a,3.7,-1.5,0,.55);
+poser('sol',B(10.4,1.2,3),0x957a56,0,-3.6,0,.9);
+poser('fouille-en-pleine-masse',B(4,2.9,2.9),0xf0b070,0,-1.5,0,.08);
+poser('paroi-moulee',B(.4,4,3),0xbcbab3,-2,-1.7,0);
+for(let i=0;i<10;i++) // palplanches en zigzag
+  poser('rideau-de-palplanches',B(.12,4,.3),0x3a4252,2+(i%2)*.14,-1.7,-1.35+i*.3);
+for(const z of[-.9,.9]){
+  barre('buton',[-1.8,-.3,z],[2,-.3,z],.12,0x9a9fac);
+  for(const y of[-.9,-1.9]){
+    barre('tirant-d-ancrage',[-2,y,z],[-3.8,y-.9,z],.05,0x8a4f30);
+    barre('bulbe-de-scellement',[-3.8,y-.9,z],[-4.7,y-1.35,z],.18,0x6c7280);
+  }
+}
+poser('nappe-phreatique',B(2.9,.06,3),0x2f6fc0,3.75,-1.8,0,.75);
+barre('rabattement-de-nappe',[1.5,-2.8,.6],[1.5,-4,.6],.16,0x7fb2e8);
+poser('rabattement-de-nappe',B(.45,.35,.45),0x2f6fc0,1.5,-2.82,.6);
+poser('fiche-d-un-ecran',B(.3,.7,3.05),0xedb63e,2.07,-3.35,0,.5);
+
+}],
+'batiment2-reseaux-batiment':[2.4,17,()=>{
+  for(const y of[0,2,4,6]) poser('decor',B(8,.15,3),0xbcbab3,0,y,0);
+  poser('decor',B(8,6,.1),0xe8e2d4,0,3,-1.55,.5);
+  for(const x of[-2.6,2.6]) poser('sol',B(2.8,1.9,3),0xac906a,x*1.9,-1.05,0,.4);
+  barre('chute-d-eaux-usees',[-2,-1.6,0],[-2,6,0],.16,0x7a5a40);
+  barre('ventilation-de-chute',[-2,6,0],[-2,7.6,0],.12,0xb8a590);
+  poser('decor',B(.8,.2,.7),0xffffff,-2.9,3,0);
+  barre('siphon',[-2.9,2.9,0],[-2.9,2.45,0],.09,0x3a4252);
+  const s=poser('siphon',new THREE.TorusGeometry(.2,.09,8,16,Math.PI),0x3a4252,-2.7,2.45,0);s.rotation.z=Math.PI;
+  barre('siphon',[-2.5,2.45,0],[-2,2.45,0],.09,0x3a4252);
+  poser('bache-a-eau',B(1.8,1.2,2),0x2f6fc0,3,-.8,0,.8);
+  barre('decor',[3,-.3,.5],[1.8,.4,.5],.07,0x5a8fd0);
+  poser('surpresseur',C(.3,.8),0xc0392b,1.8,.45,.5).rotation.z=Math.PI/2;
+  barre('colonne-montante',[1.2,.45,.5],[1.2,5.5,.5],.11,0x3b82d6);
+  poser('compteur-d-eau',C(.3,.3),0x6c7280,-3.4,.5,1).rotation.x=Math.PI/2;
+  barre('decor',[-4,.5,1],[1.8,.45,.5],.05,0x5a8fd0);
+  poser('chauffe-eau',C(.45,1.2),0xf4f4f4,2.6,4.9,-1);
+  poser('tableau-electrique',B(.8,1,.25),0x44556b,0,3.1,-1.35);
+  barre('prise-de-terre',[0,2.6,-1.4],[0,-1.9,-1.4],.06,0x3fa34d);
+  barre('prise-de-terre',[-.5,-1.9,-1.4],[.5,-1.9,-1.4],.09,0xc87533);
+}],
+'batiment-toiture-pente':[0,17,()=>{
+  const P=(s,t,z,dy=0)=>[s*4*(1-t),2.5*t+dy,z],pente=Math.atan(2.5/4),bois=0xa8744a;
+  for(const z of[-3,0,3]){
+    barre('entrait ferme charpente',[-4,0,z],[4,0,z],.13,bois);
+    barre('poincon ferme charpente',[0,0,z],[0,2.5,z],.11,0x8a5a36);
+    for(const s of[-1,1]){
+      barre('arbaletrier ferme charpente',P(s,0,z),P(s,1,z),.12,0xc08a58);
+      barre('contrefiche ferme charpente',[0,0,z],P(s,.5,z),.08,0x8a5a36);
+    }
+  }
+  for(const s of[-1,1]){
+    for(const t of[.08,.52,.96]) barre('panne charpente',P(s,t,-3.2,.2),P(s,t,3.2,.2),.1,0x6e4528);
+    for(let z=-3;z<=3;z++) barre('chevron charpente',P(s,0,z,.36),P(s,1,z,.36),.06,0xd9a66c);
+    for(let t=.05;t<1;t+=.18) barre('liteau',P(s,t,-3.2,.46),P(s,t,3.2,.46),.035,0xe8c99a);
+    poser('tuile',B(4.7,.08,3.1),0xc0562f,s*2,1.8,-1.6).rotation.z=-s*pente;
+    barre('egout-du-toit',P(s,0,-3.2,.55),P(s,0,0,.55),.07,0x7a2f18);
+    barre('gouttiere',[s*4.25,.2,-3.2],[s*4.25,.2,3.2],.14,0x6c7280);
+  }
+  barre('faitage',[0,3.1,-3.2],[0,3.1,0],.14,0x8e3a1f);
+  barre('descente-pluviale',[4.25,.2,3.2],[4.25,-3,3.2],.1,0x4a5160);
+  poser('decor',new THREE.ConeGeometry(1.4,1,4),0xc0562f,-2,-2.3,2).rotation.y=Math.PI/4;
+  for(const x of[-1,1]) for(const z of[-1,1]) barre('aretier',[-2,-1.78,2],[-2+x,-2.78,2+z],.07,0x222a35);
+  for(const s of[-1,1]) poser('decor',B(1.3,.08,2),0xc0562f,1.8+s*.57,-2.45,2).rotation.z=s*.5;
+  barre('noue',[1.8,-2.68,1],[1.8,-2.68,3],.08,0x222a35);
+}],
+'beton-beton-frais':[.3,16,()=>{
+  const bois=0xc79a63,gris=0x9b9a94;
+  poser('sol',B(13,.2,8),0xac906a,0,-1,-1);
+  poser('decor',B(3,1.6,2),gris,0,-.1,0);
+  poser('decor',B(.15,1.8,2.2),bois,-1.6,0,0);poser('decor',B(3.3,1.8,.15),bois,0,0,-1.1);
+  poser('decoffrage',B(.15,1.8,2.2),0xe0b47a,2.3,-.1,0).rotation.z=-.35;
+  poser('ressuage',B(3,.05,2),0x5aa9f0,0,.73,0,.65);
+  barre('aiguille-vibrante',[-.5,.1,.3],[-.5,1.7,.3],.1,0xc0392b);
+  barre('aiguille-vibrante',[-.5,1.7,.3],[-2.6,1,1.5],.05,0x222a35);
+  poser('aiguille-vibrante',B(.6,.6,.6),0xedb63e,-2.6,-.6,1.5);
+  poser('decor',B(2.4,.4,2),gris,-4.6,-.7,0);
+  poser('cure-du-beton',B(2.6,.08,2.2),0x3fa34d,-4.6,-.45,0,.7);
+  poser('segregation',B(1.2,2.2,1.2),0xd6d4cc,4.6,.2,0,.35);
+  for(let i=0;i<14;i++) poser('segregation',S(.19),0x5b6070,4.25+(i%3)*.35,-.7+Math.floor(i/6)*.33,-.3+(i%2)*.55);
+  const camion='camion-toupie beton-pret-a-l-emploi';
+  poser(camion,B(4.6,.3,1.4),0x3a4252,-.3,-.2,-3);poser(camion,B(1.2,1.2,1.4),0xd9782f,2.1,.5,-3);
+  poser(camion,C(.55,2.8,.95),0xedb63e,-.7,.95,-3).rotation.z=Math.PI/2-.25;
+  barre(camion,[-2.2,.6,-3],[-1.5,.75,-1.1],.14,gris);
+  for(const x of[-2,-.8,2]) for(const z of[-3.75,-2.25]) poser(camion,C(.45,.3),0x1f232b,x,-.45,z).rotation.x=Math.PI/2;
+}],
+'hydro-assainissement':[-.9,19,()=>{
+  const eu=0x8a5a36,ep=0x3b82d6,sep=' reseau-separatif';
+  poser('sol',B(12,.1,6),0x9fb27a,-.5,0,0,.3);
+  poser('decor',B(2,1.4,2),0xf0e4cc,-4.5,.75,0);
+  poser('decor',new THREE.ConeGeometry(1.7,1,4),0xc0562f,-4.5,1.95,0).rotation.y=Math.PI/4;
+  for(let i=0;i<9;i++) poser('eaux-pluviales',S(.09),ep,-5.5+(i%3),3+(i%2)*.4+Math.floor(i/3)*.45,(i%4)*.4-.6);
+  barre('eaux-usees'+sep,[-4.5,0,.7],[-4.5,-1,.7],.14,eu);
+  barre('eaux-usees'+sep,[-4.5,-1,.7],[3.8,-1,.7],.16,eu);
+  barre('eaux-pluviales'+sep,[-3.6,0,-.7],[-3.6,-1,-.7],.14,ep);
+  barre('eaux-pluviales'+sep,[-3.6,-1,-.7],[1,-1,-2],.16,ep);
+  poser('bassin-de-retention',B(2.2,.9,1.6),0x2f6fc0,1.8,-.6,-2.2,.75);
+  barre('decor',[2.9,-.9,-2],[5.3,-.9,-1],.1,ep);
+  barre('reseau-unitaire',[-5,-2.8,0],[-.5,-2.8,0],.22,0x7d6b8f);
+  poser('deversoir-d-orage',B(1,.9,1),0xedb63e,0,-2.6,0,.85);
+  barre('collecteur',[.5,-2.8,0],[4,-2.8,0],.38,0x5b6070);
+  barre('decor',[4,-2.8,0],[4,-.2,.7],.2,0x5b6070);
+  barre('deversoir-d-orage',[0,-2.2,0],[5.4,-1,1.5],.1,0xedb63e);
+  for(const z of[.2,1.8]) poser('station-d-epuration',C(.75,.8),0xbcbab3,4,.4,z);
+  poser('decor',B(1.4,.5,6),0x4aa3df,6.3,-.9,0,.8);
+  barre('exutoire',[4.6,-.6,1],[5.8,-.7,1],.24,0xd9482b);
+}],
+'beton-composition':[.2,16,()=>{
+  poser('sol',B(12,.2,7),0xbcbab3,0,-1,.5);
+  poser('sable granulats',new THREE.ConeGeometry(1.2,1.4,24),0xe0c27e,-4.3,-.2,-.5);
+  for(let i=0;i<22;i++){const a=i*2.4,r=.18*Math.sqrt(i);
+    poser('gravier granulats',new THREE.DodecahedronGeometry(.27),0x6c7280,-1.8+r*Math.cos(a),-.65+(1-r)*.6,-.5+r*Math.sin(a));}
+  for(let i=0;i<3;i++) poser('ciment rapport-eau-sur-ciment',B(1.2,.35,.8),0xcfc7b4,.6+(i%2)*.15,-.7+i*.37,-.5);
+  poser('eau-de-gachage rapport-eau-sur-ciment',C(.55,1.1,.45),0x3b82d6,2.7,-.35,-.5,.85);
+  poser('adjuvant',C(.28,.8),0x3fa34d,4.2,-.5,-.5);poser('adjuvant',C(.1,.25),0xedb63e,4.2,.02,-.5);
+  poser('betonniere',C(.55,1.6,.85),0xd9782f,-.8,.4,2.3).rotation.z=-.8;
+  for(const z of[1.6,3]){barre('betonniere',[-1.6,-.9,z],[-.8,.3,z],.08,0x3a4252);barre('betonniere',[0,-.9,z],[-.8,.3,z],.08,0x3a4252);}
+  poser('mortier',B(1.8,.35,1.2),0x44556b,2.6,-.7,2.3);poser('mortier',B(1.6,.15,1),0xa7a39a,2.6,-.48,2.3);
+}]};
+const params=new URLSearchParams(location.search),
+nomScene=SCENES[params.get('s')]?params.get('s'):'fondations-fouille',[cy,dist,construire]=SCENES[nomScene];
+construire();
+let termes=[];
+function choisir(id){
+  for(const m of objets){
+    const oui=m.userData.ids.includes(id),o=m.userData.opacite;
+    m.material.color.set(oui?0xff5a00:m.userData.couleur);
+    m.material.emissive.set(oui?0x882200:0);
+    m.material.opacity=oui?Math.max(o,.7):o;
+  }
+  for(const b of nav.children) b.setAttribute('aria-pressed',b.dataset.id===id);
+  const t=termes.find(t=>t.id===id);def.textContent=t.fr+' : '+t.def_fr;dessiner();
+}
+fetch('data/termes.json').then(r=>r.json()).then(d=>{
+  termes=d.termes.filter(t=>t.scene===nomScene);
+  for(const t of termes){
+    const b=document.createElement('button');b.textContent=t.fr;b.dataset.id=t.id;
+    b.onclick=()=>choisir(t.id);nav.appendChild(b);
+  }
+  if(termes.some(t=>t.id===params.get('t'))) choisir(params.get('t'));
+}).catch(()=>def.textContent='Impossible de charger les termes. Vérifie ta connexion puis actualise.');
+let angle=.45,haut=.4,px,py;
+function dessiner(){
+  const l=boite.clientWidth,h=boite.clientHeight,d=dist*Math.max(1,1.15/(l/h));
+  rendu.setSize(l,h);cam.aspect=l/h;cam.updateProjectionMatrix();
+  cam.position.set(d*Math.sin(angle)*Math.cos(haut),cy+d*Math.sin(haut),d*Math.cos(angle)*Math.cos(haut));
+  cam.lookAt(0,cy,0);rendu.render(scene,cam);
+}
+boite.onpointerdown=e=>{px=e.clientX;py=e.clientY;boite.setPointerCapture(e.pointerId)};
+boite.onpointermove=e=>{
+  if(!e.buttons) return;
+  angle-=(e.clientX-px)*.008;haut=Math.min(1.3,Math.max(-.1,haut+(e.clientY-py)*.008));
+  px=e.clientX;py=e.clientY;dessiner();
+};
+onresize=dessiner;dessiner();
+</script></body></html>

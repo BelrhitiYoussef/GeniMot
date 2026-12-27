@@ -33,6 +33,10 @@ function montrer(t) {
   $("num").textContent = `Planche ${termes.indexOf(t) + 1} sur ${termes.length}`;
   $("def").textContent = anglais ? t.def_en : t.def_fr;
   $("titre").lang = $("def").lang = anglais ? "en" : "fr";
+  // vue 3D : schémas déjà modélisés (à compléter à chaque lot)
+  $("vue3d-btn").hidden = !["fondations-fouille", "batiment2-reseaux-batiment", "batiment-toiture-pente",
+    "beton-beton-frais", "hydro-assainissement", "beton-composition"].includes(t.scene);
+  $("vue3d-btn").href = `vue3d.html?s=${t.scene}&t=${t.id}`;
   fermerQuiz();
 }
 
