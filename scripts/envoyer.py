@@ -21,7 +21,7 @@ from zoneinfo import ZoneInfo
 RACINE = Path(__file__).resolve().parent.parent
 API = "https://api.onesignal.com/notifications"
 # Nom du groupe « tous les abonnés » : il diffère selon l'âge du compte OneSignal.
-SEGMENTS = ["Total Subscriptions", "Subscribed Users"]
+SEGMENTS = ["Total Users", "Total Subscriptions", "Subscribed Users"]
 
 
 def lire(chemin):
