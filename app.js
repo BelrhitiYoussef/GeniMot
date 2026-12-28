@@ -90,6 +90,7 @@ function corriger() {
       : `✗ La réponse est : ${nom(termes.find(x => x.id === s.dataset.id))}`;
   }
   $("score").textContent = `Score : ${bons} sur ${listes.length}`;
+  feter(bons, listes.length);
 }
 const rafraichir = () => montrer(fiche || termeDuJour(jour));
 
@@ -230,3 +231,63 @@ async function demarrer() {
 }
 demarrer();
 })();
+
+// Animation de fin de quiz : un visage selon la note sur 10
+function feter(bons, total) {
+  const note = Math.round((bons / total) * 10);
+  const visages = ["😭", "😢", "😞", "😟", "😕", "😐", "🙂", "😊", "😄", "🤩", "🥳"];
+  const mots = ["Courage !", "On reprend !", "Ne lâche pas !", "Continue !", "Encore un effort !",
+    "La moyenne !", "Pas mal !", "Bien !", "Très bien !", "Excellent !", "Parfait !"];
+  document.getElementById("fete")?.remove();
+  const voile = document.createElement("div");
+  voile.id = "fete";
+  voile.setAttribute("role", "status");
+  voile.style.cssText = "position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(20,28,40,.85);color:#fff;text-align:center;overflow:hidden";
+  voile.innerHTML = `<div style="font-size:130px;line-height:1.2">${visages[note]}</div><b style="font-size:36px">${bons} / ${total}</b><p style="font-size:22px">${mots[note]}</p>`;
+  document.body.appendChild(voile);
+  const fermer = () => voile.remove();
+  voile.onclick = fermer;
+  setTimeout(fermer, 3500);
+  jouerSon(note);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const visage = voile.firstChild;
+  visage.animate([{ transform: "scale(0) rotate(-180deg)" }, { transform: "scale(1.3) rotate(10deg)" }, { transform: "scale(1)" }],
+    { duration: 700, easing: "ease-out" });
+  // le visage saute si la note est bonne, secoue la tête sinon
+  visage.animate(note >= 5
+    ? [{ translate: "0 0" }, { translate: "0 -30px" }, { translate: "0 0" }]
+    : [{ rotate: "0deg" }, { rotate: "-14deg" }, { rotate: "14deg" }, { rotate: "0deg" }],
+    { delay: 700, duration: 600, iterations: 4 });
+  if (note < 8) return;
+  for (let i = 0; i < 30; i++) {
+    const c = document.createElement("span");
+    c.textContent = ["🎉", "⭐", "✨", "🎊"][i % 4];
+    c.style.cssText = `position:absolute;top:-40px;left:${Math.random() * 95}%;font-size:26px`;
+    voile.appendChild(c);
+    c.animate([{ transform: "translateY(0)" }, { transform: `translateY(110vh) rotate(${360 * Math.random()}deg)` }],
+      { duration: 1800 + Math.random() * 1400, delay: Math.random() * 600, fill: "forwards" });
+  }
+}
+
+// Petite mélodie générée par le navigateur (aucun fichier audio)
+let audio;
+function jouerSon(note) {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  audio = audio || new Ctx();
+  audio.resume();
+  const notes = note >= 8 ? [523, 659, 784, 1047, 784, 1047]  // fanfare
+    : note >= 5 ? [523, 659, 784]                             // joyeux
+    : [392, 370, 349, 262];                                   // triste
+  notes.forEach((f, i) => {
+    const o = audio.createOscillator(), g = audio.createGain();
+    const t = audio.currentTime + i * (note < 5 ? 0.28 : 0.13);
+    o.type = "triangle";
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.25, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    o.connect(g).connect(audio.destination);
+    o.start(t);
+    o.stop(t + 0.36);
+  });
+}
