@@ -73,6 +73,12 @@ def main():
     terme = termes[numero % len(termes)]
     base = adresse_du_site(cfg)
     corps = message(terme, base, cfg["onesignal_app_id"])
+    soir = os.environ.get("SOIR", "").lower() == "true"
+    if soir:  # rappel du soir : juste le mot du jour
+        titre = "GéniMot"
+        texte = f"Vous vous souvenez de : {terme['fr']} ?\nBonne nuit 🌙"
+        corps["headings"] = {"en": titre, "fr": titre}
+        corps["contents"] = {"en": texte, "fr": texte}
     if "--essai" in sys.argv:
         print(json.dumps(corps, ensure_ascii=False, indent=2))
         return
@@ -86,7 +92,7 @@ def main():
         corps["included_segments"] = [segment]
         # Une même clé empêche d'envoyer deux fois la notification du jour.
         corps["idempotency_key"] = str(uuid.uuid4() if test else
-                                       uuid.uuid5(uuid.NAMESPACE_URL, f"{base}{aujourdhui}{segment}"))
+                                       uuid.uuid5(uuid.NAMESPACE_URL, f"{base}{aujourdhui}{segment}{'soir' if soir else ''}"))
         statut, reponse = poster(corps, cle)
         if reponse.get("id"):
             print(f"Envoyé : {terme['fr']} ({terme['en']}), groupe {segment}.")
