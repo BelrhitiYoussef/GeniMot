@@ -72,6 +72,13 @@ async function ouvrirQuiz() {
     li.append(num, liste, retour);
     return li;
   }));
+  // un terme déjà choisi est grisé dans les autres listes
+  $("quiz-liste").onchange = () => {
+    const listes = [...$("quiz-liste").querySelectorAll("select")];
+    const pris = new Set(listes.map(s => s.value).filter(Boolean));
+    for (const s of listes)
+      for (const o of s.options) o.disabled = o.value !== "" && o.value !== s.value && pris.has(o.value);
+  };
   $("score").textContent = "";
   $("quiz").hidden = false;
   $("quiz-btn").hidden = true;
