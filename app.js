@@ -81,6 +81,8 @@ async function ouvrirQuiz() {
   };
   $("score").textContent = "";
   $("quiz").hidden = false;
+  $("quiz").dataset.scene = t.scene;
+  document.dispatchEvent(new CustomEvent("quiz-ouvert", { detail: t.scene }));
   $("quiz-btn").hidden = true;
   $("planche").hidden = true;
   $("quiz").scrollIntoView({ behavior: "smooth" });
@@ -98,6 +100,7 @@ function corriger() {
   }
   $("score").textContent = `Score : ${bons} sur ${listes.length}`;
   feter(bons, listes.length);
+  document.dispatchEvent(new CustomEvent("quiz-fini", { detail: { quiz: $("quiz").dataset.scene, score: bons, total: listes.length } }));
 }
 const rafraichir = () => montrer(fiche || termeDuJour(jour));
 
@@ -252,6 +255,9 @@ function feter(bons, total) {
   voile.style.cssText = "position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(20,28,40,.85);color:#fff;text-align:center;overflow:hidden";
   voile.innerHTML = `<div style="font-size:130px;line-height:1.2">${visages[note]}</div><b style="font-size:36px">${bons} / ${total}</b><p style="font-size:22px">${mots[note]}</p>`;
   document.body.appendChild(voile);
+  let prenom = "";
+  try { prenom = JSON.parse(localStorage.getItem("profil")).prenom || ""; } catch (e) {}
+  if (prenom) voile.querySelector("p").textContent = `${note >= 5 ? "Bravo" : "Courage"} ${prenom} ! ${note >= 5 ? mots[note] : ""}`;
   const fermer = () => voile.remove();
   voile.onclick = fermer;
   setTimeout(fermer, 3500);
