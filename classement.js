@@ -1,7 +1,7 @@
 // Prénom et nom, série de jours (streak), un seul essai par quiz et classement cumulé
 (() => {
 "use strict";
-const URL_CLASSEMENT = ""; // URL Apps Script qui finit par /exec
+const URL_CLASSEMENT = "https://script.google.com/macros/s/AKfycbyUhEnSS0F0m6dHczqittaIHrmLWvlQny783EY25RfZb_Oh4XuLiSfviQqK0LewUmPyhw/exec"; // URL Apps Script qui finit par /exec
 const $ = id => document.getElementById(id);
 const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
 const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
