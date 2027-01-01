@@ -35,7 +35,9 @@ function montrer(t) {
   $("titre").lang = $("def").lang = anglais ? "en" : "fr";
   // vue 3D : schémas déjà modélisés (à compléter à chaque lot)
   $("vue3d-btn").hidden = !["fondations-fouille", "batiment2-reseaux-batiment", "batiment-toiture-pente",
-    "beton-beton-frais", "hydro-assainissement", "beton-composition"].includes(t.scene);
+    "beton-beton-frais", "hydro-assainissement", "beton-composition",
+    "beton-elements-ba", "hydro-adduction", "sols-essais-mecaniques", "hydro-port", "sols-mecanique-sols",
+    "routes-chaussee", "sols-comportement-sols", "rdm-treillis", "charpente-acier-divers", "fondations-pieux", "beton-ferraillage"].includes(t.scene);
   $("vue3d-btn").href = `vue3d.html?s=${t.scene}&t=${t.id}`;
   fermerQuiz();
 }

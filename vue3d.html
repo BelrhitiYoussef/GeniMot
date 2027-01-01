@@ -160,6 +160,170 @@ poser('fiche-d-un-ecran',B(.3,.7,3.05),0xedb63e,2.07,-3.35,0,.5);
   poser('betonniere',C(.55,1.6,.85),0xd9782f,-.8,.4,2.3).rotation.z=-.8;
   for(const z of[1.6,3]){barre('betonniere',[-1.6,-.9,z],[-.8,.3,z],.08,0x3a4252);barre('betonniere',[0,-.9,z],[-.8,.3,z],.08,0x3a4252);}
   poser('mortier',B(1.8,.35,1.2),0x44556b,2.6,-.7,2.3);poser('mortier',B(1.6,.15,1),0xa7a39a,2.6,-.48,2.3);
+}],
+'beton-elements-ba':[2.3,16,()=>{
+  const g=0xbcbab3;poser('sol',B(9,.2,5),0xac906a,0,-.1,0);
+  for(const x of[-3,3])for(const z of[-1.5,1.5])poser('poteau',B(.4,4,.4),g,x,2,z);
+  poser('dalle',B(6.6,.25,3.6),0xd9d6cc,0,4.1,0,.5);
+  poser('retombee-de-poutre',B(5.6,.6,.35),0x9b9a94,0,3.67,1.5);
+  poser('poutre-noyee',B(6.4,.24,.6),0x7f7e78,0,4.1,0);
+  poser('poutre-en-allege',B(6.4,.6,.35),0x8f8d86,0,4.5,-1.5);
+  poser('voile-en-beton-arme',B(.25,4,2.6),0xa7a39a,-3.1,2,0);
+  poser('gousset-en-beton',C(.5,.34,.5,3),0x77756f,2.6,3.22,1.5).rotation.set(Math.PI/2,Math.PI/3,0);
+  poser('corbeau',B(.7,.4,.4),0x77756f,3.5,2,1.5);
+}],
+'hydro-adduction':[.8,19,()=>{
+  const bleu=0x3b82d6,g=0xbcbab3;poser('sol',B(15,.2,6),0x9fb27a,0,-1,0,.6);
+  poser('decor',B(1.4,.15,6),0x4aa3df,-7,-.85,0);poser('captage',B(.9,.8,.9),g,-6.4,-.5,0);
+  for(const z of[-.7,.7])poser('station-de-traitement',C(.65,.7),g,-3.9,-.55,z);
+  poser('station-de-pompage',B(1.3,1.1,1.2),0xd9782f,-1.4,-.35,0);
+  for(const x of[1,2])for(const z of[-.5,.5])barre('chateau-d-eau',[x,-.9,z],[x,2.4,z],.1,g);
+  poser('chateau-d-eau',C(1.2,1.3,.8),0xd9d6cc,1.5,3,0);
+  barre('decor',[-6,-.6,0],[1.5,-.6,0],.1,bleu);barre('decor',[1.5,-.6,0],[1.5,2.4,0],.1,bleu);
+  barre('reseau-de-distribution',[1.5,-.75,1],[7,-.75,1],.16,0x2f6fc0);
+  barre('branchement',[4,-.75,1],[4,-.6,-1],.09,0x8a4f30);
+  poser('decor',B(1.3,1,1),0xf0e4cc,4,-.4,-1.5);poser('decor',new THREE.ConeGeometry(1.1,.7,4),0xc0562f,4,.45,-1.5).rotation.y=Math.PI/4;
+  poser('poteau-d-incendie',C(.17,.9),0xc0392b,6,-.45,1.7);poser('poteau-d-incendie',S(.22),0xc0392b,6,.05,1.7);
+  barre('forage-d-eau',[-5,-3,2],[-5,0,2],.14,0x5b6070);poser('forage-d-eau',B(.6,.4,.6),0xedb63e,-5,-.6,2);
+  poser('decor',B(3,.6,2),bleu,-5,-3,1.5,.4);
+}],
+'sols-essais-mecaniques':[.5,18,()=>{
+  const a=0x6c7280,s=0xb08a5e,j=0xedb63e,n=0x222a35,k=0x3a4252;poser('decor',B(15,.2,5),0xd9d6cc,0,-.9,-.5);
+  poser('cisaillement-direct',B(1.4,.45,1.2),a,-6,-.55,0);poser('cisaillement-direct',B(1.4,.45,1.2),s,-5.6,-.08,0);
+  barre('cisaillement-direct',[-7.2,-.08,0],[-6.3,-.08,0],.1,0xd9482b);
+  poser('masse-volumique-seche',B(1.5,.35,1.1),a,-3.2,-.6,0);poser('masse-volumique-seche',C(.4,.6),s,-3.2,-.1,0);
+  poser('essai-oedometrique',C(.75,.6),a,-.4,-.45,0,.5);poser('essai-oedometrique',C(.55,.35),s,-.4,-.5,0);
+  barre('essai-oedometrique',[-.4,-.3,0],[-.4,1,0],.18,k);
+  poser('essai-proctor',C(.6,1.1),a,2.4,-.25,0,.55);poser('essai-proctor',C(.5,.7),s,2.4,-.45,0);
+  barre('essai-proctor',[2.4,0,0],[2.4,2.2,0],.07,n);poser('essai-proctor',C(.3,.4),n,2.4,1.3,0);
+  poser('essai-cbr',C(.75,.8),a,5.4,-.4,0,.6);poser('essai-cbr',C(.65,.5),s,5.4,-.5,0);
+  barre('essai-cbr',[5.4,-.25,0],[5.4,1.8,0],.2,0xc0392b);
+  for(const x of[4.4,6.4])barre('essai-cbr',[x,-.8,0],[x,1.8,0],.07,k);barre('essai-cbr',[4.4,1.8,0],[6.4,1.8,0],.1,k);
+  barre('decor',[-2,-.8,-2.5],[2.5,-.8,-2.5],.04,a);barre('decor',[-2,-.8,-2.5],[-2,2.6,-2.5],.04,a);
+  const p=[[-1.6,0],[-.8,1],[0,1.8],[.8,1.2],[1.6,.2]];
+  for(let i=0;i<4;i++)barre('optimum-proctor',[...p[i],-2.5],[...p[i+1],-2.5],.06,0x2f6fc0);
+  poser('optimum-proctor',S(.22),j,0,1.8,-2.5);barre('optimum-proctor',[0,-.8,-2.5],[0,1.8,-2.5],.03,j);
+}],
+'hydro-port':[-.3,20,()=>{
+  const g=0xbcbab3,n=0x222a35,j=0xedb63e,k=0x3a4252;poser('decor',B(13,.08,9),0x4aa3df,2,0,-.5,.35);
+  poser('quai',B(2.4,2.4,6),g,-4.6,-.6,0);
+  for(const z of[-1.5,0,1.5])poser('defense-de-quai',C(.25,.7),n,-3.25,.1,z);
+  for(const z of[-2,1.8]){poser('bollard',C(.18,.5),n,-3.8,.85,z);poser('bollard',S(.24),n,-3.8,1.12,z);}
+  poser('decor',B(2,1.6,4),0xc0392b,-1.5,0,0,.75);poser('decor',B(1.2,.8,1),0xffffff,-1.5,1.2,-1.2);
+  barre('tirant-d-eau-d-un-navire',[-.4,0,2.05],[-.4,-.8,2.05],.09,j);
+  barre('marnage',[-3.3,-.6,3],[-3.3,.6,3],.09,j);for(const y of[-.6,.6])poser('marnage',B(.5,.06,.5),0x2f6fc0,-3.3,y,3);
+  poser('caisson-en-beton',B(1.8,1.2,1.8),g,-1.5,-.2,-4,.55);poser('caisson-en-beton',B(1.85,.15,1.85),0x9b9a94,-1.5,-.8,-4);
+  poser('dragage',B(2,.35,1.2),0xd9782f,1.8,.15,-3.5);barre('dragage',[2,.3,-3.5],[3,1.6,-3.5],.09,k);
+  barre('dragage',[3,1.6,-3.5],[3,-1.1,-3.5],.04,n);poser('dragage',B(.6,.4,.6),k,3,-1.2,-3.5);
+  poser('digue-brise-lames',C(1.6,6,1.6,3),0x8a7a66,4,-.5,-.5).rotation.set(-Math.PI/2,0,0);
+  for(let i=0;i<18;i++)poser('carapace digue-brise-lames',new THREE.DodecahedronGeometry(.34),0x5b6070,4.8+(i%3)*.3,.55-(i%3)*.55,-3.2+Math.floor(i/3)*1.05);
+  for(const[x,y,z]of[[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]])barre('tetrapode',[5.8,.3,3.6],[5.8+x*.5,.3+y*.5,3.6+z*.5],.17,g);
+  for(const x of[6.6,7.4,8.2])poser('houle',C(.28,6),0x2f6fc0,x,-.05,-.8,.8).rotation.x=Math.PI/2;
+}],
+'sols-mecanique-sols':[1.2,17,()=>{
+  const n=0x222a35,v=0x8e44ad;
+  poser('porosite indice-des-vides',B(3,3,2),0xd8e6f0,-4.5,1,0,.25);
+  for(let i=0;i<18;i++)poser('decor',S(.43),0xb08a5e,-5.5+(i%3),.05+Math.floor(i/6)*.9,-.45+Math.floor(i/3)%2*.9);
+  for(let i=0;i<8;i++)poser('degre-de-saturation porosite',S(.17),0x2f6fc0,-5+(i%2),.5+Math.floor(i/4)*.9,.95-Math.floor(i/2)%2*.9);
+  for(let i=0;i<4;i++)poser('indice-des-vides porosite',S(.15),0xffffff,-5+(i%2),2.35,-.4+Math.floor(i/2)*.9);
+  barre('decor',[0,0,0],[7.2,0,0],.05,n);barre('decor',[0,0,0],[0,4,0],.05,n);
+  poser('cercle-de-mohr',new THREE.TorusGeometry(2.02,.08,8,48,Math.PI),0x2f6fc0,4,0,0);
+  barre('droite-de-coulomb',[0,.6,0],[6.8,3.77,0],.08,0xd9782f);
+  barre('cohesion',[0,0,.05],[0,.6,.05],.16,0x3fa34d);
+  barre('angle-de-frottement-interne',[0,.6,0],[2.4,.6,0],.04,v);
+  poser('angle-de-frottement-interne',new THREE.TorusGeometry(1.7,.06,8,20,.436),v,0,.6,0);
+  poser('angle-de-frottement-interne',new THREE.ConeGeometry(1.3,.9,24),0xe0c27e,-1.6,-1.2,1.2);
+  poser('cohesion',C(.6,1.3),0x8a5a36,.8,-1,1.2);
+}],
+'routes-chaussee':[.3,18,()=>{
+  let y=-1;
+  for(const[id,c,fin,h]of[['plateforme-support-de-chaussee',0x8a6a45,5.8,.7],['couche-de-forme plateforme-support-de-chaussee',0xc9a66b,4.6,.5],['couche-de-fondation',0x9a8f7c,3.4,.5],['couche-de-base chaussee-souple',0x77756f,2.2,.45],['couche-de-liaison chaussee-souple enrobe-bitumineux',0x55585e,1,.35],['couche-d-accrochage',0x111111,0,.09],['couche-de-roulement chaussee-souple enrobe-bitumineux',0x2b2e33,-1.2,.3]]){
+    poser(id,B(fin+5,h,3),c,(fin-5)/2,y+h/2,0);y+=h;}
+  for(const x of[-4.3,-3.1,-1.9])poser('decor',B(.7,.04,.12),0xffffff,x,y+.02,0);
+  poser('chaussee-rigide',B(8,.7,2.4),0xd9d6cc,-1,.3,-4);poser('decor',B(8,.6,2.4),0x9a8f7c,-1,-.35,-4);
+  for(const x of[-3,-1,1])poser('chaussee-rigide',B(.07,.03,2.4),0x333333,x,.67,-4);
+  poser('bitume',C(.55,1.1),0x14161a,5.3,.25,2.4);poser('bitume',C(.8,.06),0x14161a,4,-.27,2.6);
+}],
+'sols-comportement-sols':[0,19,()=>{
+  const j=0xedb63e,r=0xd9482b,eau=0x3b82d6,mur=0xf0e4cc,n=0x222a35;
+  poser('liquefaction',B(3.6,1.4,2.4),0x8f7a55,-5,-.7,0,.7);poser('liquefaction',B(1.4,2,1.2),mur,-5,.4,0).rotation.z=.45;
+  for(let i=0;i<6;i++)poser('liquefaction',S(.12),eau,-6.4+i*.55,.05,1.3);
+  poser('decor',B(3.6,1.4,2.4),0xb08a5e,0,-.7,0);poser('tassement-differentiel',B(2.4,2,1.4),mur,0,.9,0).rotation.z=-.13;
+  barre('tassement-differentiel',[-.3,1.7,.75],[.15,1.1,.75],.04,n);barre('tassement-differentiel',[.15,1.1,.75],[-.15,.4,.75],.04,n);
+  barre('tassement',[-1.5,2.1,.75],[1.5,2.1,.75],.04,j);barre('tassement',[1.5,2.1,.75],[1.5,1.65,.75],.09,r);
+  poser('consolidation',B(3,1.6,2.4),0x8a5a36,5,-.6,0,.6);poser('consolidation tassement',B(2.6,.2,2),0x6c7280,5,.3,0);
+  poser('consolidation',B(1.4,.8,1.2),0x44556b,5,.8,0);
+  for(let i=0;i<5;i++)poser('consolidation pression-interstitielle',S(.13),eau,3.8+i*.6,.55,1.1);
+  barre('tassement',[3.4,.75,1.3],[6.6,.75,1.3],.04,j);barre('tassement',[6.6,.75,1.3],[6.6,.3,1.3],.09,r);
+  for(let i=0;i<4;i++){const x=-1.65+i*1.1;poser('decor',S(.55),0xc9a66b,x,-.9,3.4);
+    barre('contrainte-effective',[x,.6,3.4],[x,-.1,3.4],.07,0xd9782f);
+    poser('contrainte-effective',new THREE.ConeGeometry(.2,.3,12),0xd9782f,x,-.2,3.4).rotation.x=Math.PI;
+    if(i<3)for(const y of[-.4,-1.4])poser('pression-interstitielle',S(.17),eau,x+.55,y,3.4);}
+}],
+'rdm-treillis':[1,18,()=>{
+  for(const z of[-1.2,1.2]){
+    const b=(id,p,q,r,c)=>barre(id+' treillis',[p[0],p[1],z],[q[0],q[1],z],r,c);
+    b('membrure-inferieure',[-6,0],[6,0],.12,0x4c5663);b('membrure-superieure',[-4,2.4],[4,2.4],.12,0x2f6fc0);
+    for(const x of[-4,-2,0,2,4])b('montant',[x,0],[x,2.4],.09,0x3fa34d);
+    for(const[p,q]of[[[-6,0],[-4,2.4]],[[-4,2.4],[-2,0]],[[-2,2.4],[0,0]],[[0,0],[2,2.4]],[[2,0],[4,2.4]],[[4,2.4],[6,0]]])b('diagonale',p,q,.09,0xd9782f);
+    for(let x=-6;x<=6;x+=2){poser('noeud treillis',S(.24),0x222a35,x,0,z);if(Math.abs(x)<=4)poser('noeud treillis',S(.24),0x222a35,x,2.4,z);}
+  }
+  for(const x of[-4,0,4])barre('treillis',[x,2.4,-1.2],[x,2.4,1.2],.07,0x6c7280);
+  poser('decor',B(12,.08,2.4),0xd9d6cc,0,-.15,0,.5);
+  for(const x of[-6,6])poser('decor',B(.9,.8,2.8),0xbcbab3,x,-.65,0);
+}],
+'charpente-acier-divers':[0,18,()=>{
+  const g=0x6c7280,k=0x3a4252,n=0x222a35,o=0xff6a1a;poser('decor',B(13.5,.2,7),0xd9d6cc,0,-1.1,0);
+  const I=(id,x,y,z,c,l,e=.14)=>{for(const h of[-.5,.5])poser(id,B(.9,e,l),c,x,y+h,z);poser(id,B(e,.9,l),c,x,y,z);};
+  I('classe-de-section',-5.6,-.4,-2,g,.8,.2);I('classe-de-section',-4.4,-.4,-2,0x9aa5b1,.8,.07);
+  poser('serrage-au-couple',B(1.4,1.4,.2),g,-1.7,-.2,-2);
+  poser('serrage-au-couple',C(.32,.25,.32,6),k,-1.7,-.2,-1.8).rotation.x=Math.PI/2;
+  barre('serrage-au-couple',[-1.7,-.2,-1.6],[-.3,.7,-1.6],.1,0xc0392b);
+  I('peinture-intumescente',1.7,-.4,-2,0xd9482b,1.2);poser('peinture-intumescente',B(1.15,1.3,1.1),0xffffff,1.7,-.4,-2,.4);
+  poser('galvanisation',B(2,.8,1.8),0x9fb4c7,5,-.6,-2,.55);I('galvanisation',5,.4,-2,0xdfe5ea,1.3);
+  for(const y of[.65,-.55])poser('laminage-a-chaud',C(.48,1.6),k,-5,y,2).rotation.x=Math.PI/2;
+  poser('laminage-a-chaud',B(2.6,.24,1),o,-5,.05,2);
+  for(const x of[-2.25,-1.15])poser('soudage-a-l-arc',B(1,.2,1.4),g,x,-.8,2);
+  barre('soudage-a-l-arc',[-1.7,-.68,1.4],[-1.7,-.68,2.6],.09,0xedb63e);
+  barre('soudage-a-l-arc',[-1.7,-.6,2],[-.9,.6,2],.05,n);poser('soudage-a-l-arc',S(.18),0xffee55,-1.7,-.55,2);
+  [0x3fa34d,0xedb63e,0xc0392b].forEach((c,i)=>{barre('nuance-d-acier',[.9,-.8+i*.42,1.5],[2.4,-.8+i*.42,2.2],.16,g);poser('nuance-d-acier',S(.2),c,2.4,-.8+i*.42,2.2);});
+  poser('decoupe-plasma',B(1.8,.15,1.4),g,5,-.9,2);barre('decoupe-plasma',[4.2,-.8,2],[5.1,-.8,2],.05,o);
+  poser('decoupe-plasma',new THREE.ConeGeometry(.3,.8,12),n,5.1,0,2).rotation.x=Math.PI;
+  barre('decoupe-plasma',[5.1,-.4,2],[5.1,-.8,2],.06,0x4aa3ff);
+}],
+'fondations-pieux':[-2,18,()=>{
+  const g=0xbcbab3,j=0xedb63e,r=0xd9482b,o=0xd9782f;
+  poser('decor',B(13,1,3),0xa88b62,0,-.5,0,.3);poser('couche-compressible',B(13,3,3),0x8a5a36,0,-2.5,0,.3);
+  poser('substratum',B(13,1.6,3),0x5b6070,0,-4.8,0,.5);
+  const pieu=(id,x,bas,rr=.25)=>barre(id,[x,0,0],[x,bas,0],rr,g);
+  const fleche=(id,x,a,b,c)=>{barre(id,[x,a,0],[x,b,0],.06,c);const m=poser(id,new THREE.ConeGeometry(.18,.3,12),c,x,b,0);if(b<a)m.rotation.x=Math.PI;};
+  pieu('pieu-resistant-en-pointe fondation-profonde',-4.5,-4.3);
+  fleche('resistance-de-pointe',-4.5,-5.5,-4.5,o);
+  for(const x of[-5,-4])fleche('frottement-negatif',x,-1.2,-2.2,r);
+  pieu('pieu-flottant fondation-profonde',-1.8,-3.2);
+  for(const x of[-2.3,-1.3])for(const y of[-3,-2])fleche('frottement-lateral',x,y,y+.6,o);
+  for(const x of[1.1,2.5])pieu('semelle-sur-pieux fondation-profonde',x,-4.2);
+  poser('semelle-sur-pieux',B(2.4,.6,1.4),0x9b9a94,1.8,.2,0);poser('decor',B(.5,1.2,.5),g,1.8,1.1,0);
+  pieu('micropieu',4.2,-3.8,.09);
+  pieu('fondation-profonde',5.6,-4.2);barre('recepage',[5.6,0,0],[5.6,.8,0],.26,r);
+  barre('recepage',[5,0,.35],[6.2,0,.35],.04,j);
+}],
+'beton-ferraillage':[.7,19,()=>{
+  const bas=0x2f6fc0,mont=0x3fa34d,chap=0xc0392b,cad=0x4c5663,j=0xedb63e;
+  poser('decor',B(10,2,1.8),0xd9d6cc,-1,.8,0,.14);
+  for(const z of[-.6,0,.6])barre('aciers-inferieurs',[-6,0,z],[4,0,z],.09,bas);
+  for(const z of[-.6,.6])barre('aciers-de-montage',[-6,1.6,z],[4,1.6,z],.06,mont);
+  for(const[a,b]of[[-6,-3.5],[1.5,4]])barre('chapeaux',[a,1.6,0],[b,1.6,0],.1,chap);
+  for(let x=-5.5;x<4;x+=1){const id='armatures-transversales';
+    for(const z of[-.68,.68])barre(id,[x,-.08,z],[x,1.68,z],.045,cad);
+    for(const y of[-.08,1.68])barre(id,[x,y,-.68],[x,y,.68],.045,cad);}
+  barre('espacement-des-cadres',[-.5,-.55,.9],[.5,-.55,.9],.05,j);
+  for(const x of[-.5,.5])barre('espacement-des-cadres',[x,-.8,.9],[x,-.1,.9],.04,j);
+  for(const x of[-6,4])poser('decor',B(.8,.8,2.2),0xbcbab3,x,-.5,0);
+  poser('coupe-transversale',B(1.9,2.1,.2),0xe8e6df,6.3,.8,0,.6);
+  for(const x of[5.75,6.3,6.85])poser('coupe-transversale',S(.14),bas,x,.05,.15);
+  for(const x of[5.75,6.85])poser('coupe-transversale',S(.11),mont,x,1.55,.15);
+  for(const[p,q]of[[[5.55,-.1],[7.05,-.1]],[[7.05,-.1],[7.05,1.7]],[[7.05,1.7],[5.55,1.7]],[[5.55,1.7],[5.55,-.1]]])barre('coupe-transversale',[...p,.15],[...q,.15],.04,cad);
 }]};
 const params=new URLSearchParams(location.search),
 nomScene=SCENES[params.get('s')]?params.get('s'):'fondations-fouille',[cy,dist,construire]=SCENES[nomScene];
