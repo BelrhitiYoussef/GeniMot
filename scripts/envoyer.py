@@ -68,7 +68,11 @@ def poster(corps, cle):
 def main():
     cfg = lire("config.json")
     termes = lire("data/termes.json")["termes"]
-    aujourdhui = datetime.now(ZoneInfo(cfg["fuseau"])).date()
+    maintenant = datetime.now(ZoneInfo(cfg["fuseau"]))
+    aujourdhui = maintenant.date()
+    # rappel du soir parti en retard, après minuit : garder le mot de la veille
+    if os.environ.get("SOIR", "").lower() == "true" and maintenant.hour < 12:
+        aujourdhui = date.fromordinal(aujourdhui.toordinal() - 1)
     numero = max(0, (aujourdhui - date.fromisoformat(cfg["date_debut"])).days)
     terme = termes[numero % len(termes)]
     base = adresse_du_site(cfg)
