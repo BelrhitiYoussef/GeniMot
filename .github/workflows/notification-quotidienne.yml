@@ -1,11 +1,7 @@
 name: Notification quotidienne
 
 on:
-  schedule:
-    - cron: "0 9 * * *"          # tous les jours à 9 h 00
-      timezone: "Africa/Casablanca"
-    - cron: "0 23 * * *"         # rappel du soir à 23 h 00
-      timezone: "Africa/Casablanca"
+  # Les envois sont déclenchés uniquement par cron-job.org (9 h et 23 h, heure du Maroc).
   workflow_dispatch:             # bouton « Run workflow » pour tester
     inputs:
       rappel:

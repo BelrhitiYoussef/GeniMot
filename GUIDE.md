@@ -70,8 +70,7 @@ Sur GitHub : onglet **Actions > Notification quotidienne > Run workflow**. La no
 
 * Sous la définition, **Faire le quiz** remplace les noms du schéma par des numéros. Il faut retrouver le terme de chaque numéro.
 * L'application et les notifications sont en français. La case **Afficher en anglais** passe le terme, la définition, les schémas et le quiz en anglais.
-* La notification part chaque jour vers 8 h, heure du Maroc. GitHub a parfois du retard.
-* Pour changer l'heure, modifie la ligne `cron` dans `.github/workflows/notification-quotidienne.yml`. `"7 8 * * *"` veut dire 8 h 07, `"30 19 * * *"` voudrait dire 19 h 30.
+* L'heure des envois se règle sur cron-job.org, dans les tâches « GeniMot 9h » et « GeniMot 23h ».
 * Sur **iPhone**, la notification affiche seulement le titre et le texte. Le schéma apparaît en la touchant. Sur **Android**, le schéma s'affiche en dépliant la notification.
 
 ## Corriger ou ajouter des termes
