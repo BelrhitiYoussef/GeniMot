@@ -2,14 +2,18 @@ name: Notification quotidienne
 
 on:
   schedule:
-    - cron: "7 8 * * *"          # tous les jours à 8 h 07
+    - cron: "0 9 * * *"          # tous les jours à 9 h 00
       timezone: "Africa/Casablanca"
-    - cron: "7 20 * * *"         # rappel du soir à 20 h 07
+    - cron: "0 23 * * *"         # rappel du soir à 23 h 00
       timezone: "Africa/Casablanca"
   workflow_dispatch:             # bouton « Run workflow » pour tester
     inputs:
       rappel:
         description: "Envoyer le rappel du soir"
+        type: boolean
+        default: false
+      auto:
+        description: "Envoi réel (déclencheur externe), pas un essai"
         type: boolean
         default: false
 
@@ -25,8 +29,8 @@ jobs:
       - name: Envoyer le terme du jour
         env:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
-          TEST: ${{ github.event_name == 'workflow_dispatch' }}
-          SOIR: ${{ github.event.schedule == '7 20 * * *' || inputs.rappel == true }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.auto != true }}
+          SOIR: ${{ github.event.schedule == '0 23 * * *' || inputs.rappel == true }}
         run: python3 scripts/envoyer.py
       - name: Garder la planification active
         # GitHub coupe les tâches planifiées après 60 jours sans activité sur le dépôt.
